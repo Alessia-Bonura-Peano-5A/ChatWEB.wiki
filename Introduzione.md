@@ -1,0 +1,8 @@
+# Introduzione della ChatWEB
+Quando il Client si vuole collegare con il Server usa l'indirizzo IP: 8080/chatWEB, il Server risponde inviando la _Welcome Page_ con un formato di file index.html. Quando il Client visualizza il file fa il _Login Page_
+L'utente dopo il login inserisce il suo nome e clicca sull'immagine Lui o Lei. Il Client richiede al Server l'invio della pagina _ChatClient.jsp_ inviando come parametri il nome e l'immagine dell'utente. Quando il Server riceve la pagina insieme ai parametri, esegue il JSP e restituisce una pagina HTML risultante. Il Client riceve la pagine e la visualizza all'utente. 
+Il codice Javascript all'interno della pagina viene eseguito dal Client che richiede la connessione al _WebSocket_ , al Server tramite la richiesta WebSocket://<indirizzo IP>/WebChat/WebSocket. 
+Il Server, avvia così il gestoreMessaggi. Il Server riceve la richiesta di una connessione al WebSocket e di conseguenza avvia un THREAD che esegue il codice _ChatWorker.java_, che si registra con il _gestoreMessaggi _e accetta la connessione con il Client; il gestoreMessaggi aggiunge il _ChatWorker _insieme ai dati dell'utente nella lista degli utenti connessi e invia la lista aggiornata a tutti. 
+Il Client una volta connesso, il WebSocket, al Server invia un messaggio per indicare a tutti gli altri utenti che un nuovo utente si e'connesso inviando i suoi parametri. 
+Il corrispondente ChatWorker nel server riceve il messaggio e lo inoltra al gestoreMessaggi, quest'ultimo richiede ad ogni ChatWorker di inviare il messaggio ricevuto.
+Ogni Client connesso riceve la lista aggiornata degli utenti connessi e il messaggio che un nuovo utente (e i suoi parametri) si e'connesso e lo mostra nella finestra della Chat.
